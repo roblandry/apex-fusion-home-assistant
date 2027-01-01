@@ -21,13 +21,13 @@ jobs:
       issues: write # todo-to-issue-action creates, updates and closes issues
       pull-requests: write # retained from the previous grant; todo-to-issue-action may touch PR context
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true # the "Commit and Push Changes" step pushes to main with these credentials
 
       - name: "TODO to Issue (push)"
         if: github.event_name == 'push'
-        uses: alstr/todo-to-issue-action@37bb7b56e58569ef273b60678048030a7f0c261a # v5.1.15
+        uses: alstr/todo-to-issue-action@b099e8a0fad177c640ba0dddff790b21e18e1fbe # v5.1.16
         with:
           AUTO_ASSIGN: "true"
           INSERT_ISSUE_URLS: "true"
@@ -37,7 +37,7 @@ jobs:
 
       - name: "TODO to Issue (manual)"
         if: github.event_name == 'workflow_dispatch'
-        uses: alstr/todo-to-issue-action@37bb7b56e58569ef273b60678048030a7f0c261a # v5.1.15
+        uses: alstr/todo-to-issue-action@b099e8a0fad177c640ba0dddff790b21e18e1fbe # v5.1.16
         env:
           # If blank, default to the ref/branch selected when triggering the workflow.
           MANUAL_COMMIT_REF: ${{ inputs.MANUAL_COMMIT_REF || github.sha }}
